@@ -62,7 +62,7 @@
 
 ## 要能隨手算的數字（面試前自己再推一次）
 
-- PCIe Gen4 x4 ≈ 16 GT/s × 4 × 128/130 ÷ 8 ≈ 7.9 GB/s；Gen5 x4 約兩倍。
+- PCIe Gen4 x4 ≈ 16 GT/s × 4 × 128/130 ÷ 8 ≈ 7.9 GB/s；Gen5 x4 約兩倍。這只扣了 line encoding；再乘 TLP 效率（256 B payload 約 92%，Intel AN 855）≈ 7.3 GB/s，還要再扣 DLLP、流量控制等幾個百分點。
 - L2P table（page-level，4 KB mapping，4 B entry）：1 TB → 256M entries → 約 1 GB DRAM，也就是業界「1 GB DRAM / 1 TB」的由來。
 - Little's law：所需 outstanding = 頻寬 × 延遲 ÷ 每筆大小。例：16 GB/s、200 ns、64 B burst → 50 筆。
 - Dynamic power ∝ α·C·V²·f：電壓降 10%，動態功耗約降 19%。

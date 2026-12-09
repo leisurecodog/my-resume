@@ -152,7 +152,10 @@ Wq = 4 × ½ × 4 = 8 ns，總延遲 W = 8 + 4 = 12 ns（實跑 12.1）。Little
 - 公式給的是**平均**，p99 會大很多（範例 90% 時平均 22 ns、max 158 ns）。
 - 只在 ρ < 1 的穩態成立；ρ 要用**瓶頸**那個 server 的 S 算。
 - 真實流量常比 Poisson 還 burst（Ca > 1），實際延遲比 M/D/1 估的更差。
-- 經驗法則：延遲敏感的資源常規劃在 ρ ≈ 0.7–0.8 以下；實際門檻由延遲目標反推，不是固定數字。
+- 經驗法則：延遲敏感的資源常規劃在 ρ ≈ 0.7–0.8 以下。**這不是任何標準或規範定的**，是排隊曲線的「膝蓋」加上工程習慣；實際門檻要由延遲目標反推（2026-12-09 Alan 問「八成誰規定的」後補）：
+  - 例：S = 4 ns、M/D/1，要求平均總延遲 ≤ 12 ns → Wq ≤ 8 → 2ρ/(1−ρ) ≤ 8 → **ρ ≤ 0.8**；要求 ≤ 8 ns → Wq ≤ 4 → **ρ ≤ 0.67**。延遲目標越嚴、流量越 burst（Ca 越大）、看 p99 而不是平均，允許的 ρ 就越低。
+  - 另一個常被混在一起的「八成」：DRAM、PCIe 的**可達效率**本來就到不了峰值（DRAM refresh、row miss、讀寫切換；PCIe 的封包標頭與流量控制）。這是硬體開銷，和排隊 headroom 是兩回事，估算時兩個要分開乘。
+  - 網路查證（2026-12-09）：Kingman 式出自 Kingman 1961（[Wikipedia](https://en.wikipedia.org/wiki/Kingman%27s_formula)）；「70–80% 是膝蓋」只見於部落格／wiki 類二手資料（[John D. Cook](https://www.johndcook.com/blog/?p=1395)、[grokdevops](https://grokdatum.github.io/grokdevops-wiki/library/mental-models/system-behavior/queueing-theory)），沒有一手規範。PCIe TLP 效率：Intel AN 855 以 256 B payload、20 B 開銷算出約 92%（[Intel](https://www.intel.com/content/www/us/en/docs/programmable/683504/current/throughput-for-posted-writes.html)），Microchip 表列 128 B 約 86%、256 B 約 92%（[Microchip](https://onlinedocs.microchip.com/oxy/GUID-E54C85EF-C33B-4E1E-A006-276B04B0FF9B-en-US-12/GUID-F670E97B-3E86-4B54-9A66-270D8BB424BB.html)）。DRAM 沒找到一個公認的效率百分比，只有分項：refresh 約 1%（專利背景段）、讀寫切換約 22 ns（[HPCA 2026](https://fast.cc.gatech.edu/papers/HPCA_2026_3.pdf)）、row hit rate 依 workload 8–95%（[ISCA 99](https://pages.cs.wisc.edu/~markhill/restricted/isca99_dram.pdf)）；效率定義也因來源而異（[MOBS 2009](https://people.ece.ubc.ca/aamodt/papers/gyuan.mobs2009.pdf)：非閒置時間中資料腳位在傳輸的比例）。
 
 ### 常見陷阱
 - **只看平均**：架構規格常看 p99 或 max latency（例如 QoS、即時性要求）。
