@@ -60,6 +60,7 @@
 - `mediatek/resume-mediatek-vdk.tex`（加一條 bullet）與重新編譯的 `mediatek/resume-mediatek-vdk.pdf`
 
 ## Next steps
+- **群聯 SoC 架構 8100 面試**（2026-12-09 收到邀約）：見 `phison/prep-soc-arch-8100.md`。竹南實體 2 小時，團隊是 SoC arch + Perf model；已回 HR 12/18、12/28、12/29，等確認；9 天計畫寫在 prep 檔尾。12/9 已做 C++ 暖身複習（R1–R3 全對，記在 cpp 題庫）並開始 `study/soc-perf-model-quiz.md` P1 教學；第 1 輪已做完 P1、P2、P-MC1–4、P-MC6、P-L1（結果與下一輪計畫在該檔「第 1 輪小結」）。下一步：複習 2–3 題 → P-MC5 → 口述 P-O2 → 12/11 記憶體階層與 cache。Alan 同時要自己寫投影片大綱。依檔內順序：專案投影片 → SystemC 效能建模 → cache/記憶體階層 → bus traffic 估算 → 功耗建模 → SSD 架構 → 筆試補強。新主題照 study mode 先教再考。
 - 朋友內推 MTK：履歷用 `mediatek/resume-mediatek-vdk.tex` 編出的 PDF，職缺只報 #1（896h2，2 年以上）、#4（8dfg1）、#5（91k46），#8（8gwrv）可選。#10、#12 不要用同一份投。注意 104 頁面寫「公司網站與 104 擇一投遞，勿重複傳送」，先問朋友是走內部推薦系統（本人還要上 careers.mediatek.com 補登）還是直接轉給 hiring manager，避免重複投遞拖慢審閱。
 - 履歷已於 2026-11-18 微調完（`mediatek/resume-mediatek-vdk.tex`，1 頁）。**不要**再加：SystemVerilog（只讀過 DV testbench 程式碼）、ACE（只知道是 coherence）、AT、cycle-accurate、工作上的 CI/CD、AI/NPU。**CHI 保留**：使用者讀的是 Arm CI-700 的 spec（CHI-based interconnect），屬「有點讀過」，口頭可以講交易流程但沒實作過 interconnect model；刻意不把 `CI-700` 寫進履歷（空間不足，且含糊的「熟悉」反而被抓）。被問時的標準答法：讀過 CI-700 spec、抓得到 CHI 交易流程，但沒有實作 interconnect model。目前同一份可投 #1／#4／#5；#8 偏弱（只有碩論的 PyTorch/CNN 可講）；#10、#12 不要用同一份投。下一步：等朋友回覆內推管道，必要時把履歷轉成 PDF 檔名 `Feng-An_Hsieh_Resume_MediaTek_ESL.pdf`。
 - 群聯板橋版履歷已完成（`phison/resume-phison-banqiao.tex`）。竹南是同一份 JD，可直接沿用；板橋通勤扣分（竹北→板橋）。台南 FW 若要投，從 `credo/resume-credo-fw.tex` 起另做一份，先確認「韌體工程師03(台南)」的完整條件。

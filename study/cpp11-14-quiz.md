@@ -1489,6 +1489,13 @@ int main() {
 - L2-4（RegBank 改 Rule of Zero）仍未交稿。下次從這裡開始：請他貼稿，問他頂部四個 `static_assert` 為什麼不用寫特殊成員函式就會過。
 - 他的答題模式：結論和理由互相矛盾時，沒有回頭對照。請他寫完理由後對一次「理由推得出結論嗎」。
 
+**第三次複習輪（2026-12-09，群聯面試準備前暖身；R1、R2 已用 g++ 11 `-std=c++11` 驗證）：**
+
+- R1〔複選〕只宣告 `W(W&&) = default`：答 A、C，**全對**，理由完整（copy 成員變 deleted、move assignment 不生成、`x = std::move(y)` 落到 deleted copy assignment）。g++ 實測錯誤訊息 `use of deleted function 'W& W::operator=(const W&)'`。
+- R2〔單選〕`auto a = ci; auto q = p;`（`p` 是 `const int*`）：答 C（`int`、`const int*`），**對**。11/5、11/9 兩輪沒穩的「頂層剝、底層留」這次理由與結論一致，算修好；下次換 `const int* const` 或 `const int&` 再驗一次。
+- R3〔單選〕`weak_ptr::lock()` 回傳 `shared_ptr`：答 B，**對**。理由可再補一點：lock 是「檢查還活著＋取得擁有權」一次完成（atomic），避免 `expired()` 檢查完、使用前物件被釋放的競態。
+- 理由與結論三題都對得上，11/9 記下的「理由和結論互相矛盾」這次沒出現。
+
 **下一輪可以加考：** 上次的四項都已經轉成題目：
 
 - lambda `[=]` 與隱式 `this`：MC35、MC36、Q16、G1
