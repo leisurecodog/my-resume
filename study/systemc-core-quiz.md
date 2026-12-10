@@ -3296,9 +3296,9 @@ SystemC 是 discrete-event simulation。一個 time step 內重複下面的 delt
 
 ## L4：simulation speed 案例
 
-### L4-1：每個 clock cycle 都 `wait` 為什麼慢？連結你的 msg IP 優化案例〔L4〕〔口述〕
+### L4-1：每個 clock cycle 都 `wait` 為什麼慢？連結你的 NAND controller 優化案例〔L4〕〔口述〕
 
-背景（引用自 `tasks/progress.md`）：你在 msg IP 用 VDK top-down profiling、valgrind，找到每個 clock cycle 都 wait 的不必要喚醒，改成較粗的時間等待，simulation 變快（加速倍數不確定）。
+背景（引用自 `tasks/progress.md`；2026-12-10 更正：是 NAND controller model，不是 msg IP，原本每 cycle wait 等 timer，改成等固定時間）：你在 NAND controller model 用 VDK top-down profiling、valgrind，找到每個 clock cycle 都 wait 的不必要喚醒，改成較粗的時間等待，simulation 變快（加速倍數不確定）。
 
 1. 把「每個 cycle 都 `wait`」變慢的成本拆成幾項，並指出原始碼對應的位置。
 2. 下面的實驗：同一個 `100 ms` 的模擬，`Dev` 只是不斷 `wait(period)`；`10 ns` 與 `10 us` 的 wall-clock 差多少？每次喚醒大約要多少時間？

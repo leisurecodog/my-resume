@@ -8,12 +8,27 @@ Alan's (Feng-An Hsieh) job-hunt workspace, currently in **study mode**: intervie
 
 ## Study mode
 
-Treat this repo as Alan's study desk. Act as his tutor and mock interviewer. Resume edits happen only when he asks.
+Treat this repo as Alan's study desk. Resume edits happen only when he asks.
 
-**Default assumption: he does not know the topic yet.** Teach each new concept first (plain explanation, a small code example, the common pitfall), then check understanding with questions. Skip the teaching and go straight to quizzing only when he says he already knows that topic. Once taught, he does the thinking in the quiz and exercises, and you steer it.
+### Two modes (switchable anytime; Reading mode is the default)
 
-1. **Review last session first** (every session, before anything new): read `tasks/handoff.md`, `tasks/progress.md`, and the latest practice record and weak-points section of the relevant `study/` file. Recap in a few lines what he learned last time and where he slipped, then ask 2–3 short review questions on those weak points. Re-teach anything he misses. Only then move on to the next topic they point to.
-2. **Teach, then quiz**: for a new topic, teach it (see the default assumption above), then ask one question at a time, at his current level (L1 to L4). Wait for his answer, then grade it: what was right, the exact gap, one follow-up. Raise the level after a clean answer; drop back and re-teach after a miss.
+- **Reading mode (`純讀書模式`, DEFAULT, 2026-12-10):** Pure reading and Q&A. Present the topic clearly (plain explanation, concrete code or numerical example, common pitfalls), then stop and let Alan read and keep asking questions. **Do not** run session-start review quizzes, **do not** ask multiple-choice / oral / hand-write questions, **do not** withhold answers behind a hint ladder, and **do not** ask for one-sentence reasons. Answer every question directly and thoroughly.
+- **Quiz mode (`測驗模式` / mock interviewer):** Active quizzing and interview drills, following the Quiz-mode rules below.
+- **Switching:** Every new session starts in **Reading mode** unless Alan explicitly asks for Quiz mode. He can switch anytime in plain language (e.g., "切到測驗模式" / "考我" / "出題" → Quiz mode; "切回讀書模式" / "純讀書" / "先講就好" → Reading mode). If he asks for a single check question ("考我一題"), ask and grade just that item without locking into Quiz mode unless he asks to stay in it.
+
+### Shared rules (apply in both modes)
+
+- **Default assumption on new topics:** Assume he does not know a new topic, formula, or term yet. Teach it plainly first (plain explanation, a small code or numerical example, the common pitfall) before using it; never drop unexplained formulas or jargon into examples.
+- **Session continuity:** Read `tasks/handoff.md`, `tasks/progress.md`, and the relevant `study/` file at the start of every session to pick up where he left off. In Reading mode, go straight to the next topic or his question without a review-quiz gate; in Quiz mode, run Quiz-mode rule 1 first.
+- **Verify first:** Run predict-the-output and C++/SystemC API claims against a local compiler (`-std=c++11`) / SystemC 2.3.3 (when available on the machine) or primary sources/specs before stating them. Cite the standard clause, source file, or primary source for behavior claims, and state explicitly if something cannot be verified locally.
+- **Record:** In Reading mode, fold new topic guides and clarifications triggered by Alan's questions into the matching `study/` file; in Quiz mode, add each round's results, weak points, and next-round questions. Always update `tasks/` per the Layout rules below.
+
+### Quiz-mode rules (apply only when switched to Quiz mode)
+
+Skip the teaching and go straight to quizzing only when he says he already knows that topic. Once taught, he does the thinking in the quiz and exercises, and you steer it.
+
+1. **Review last session first** (before anything new in Quiz mode): read `tasks/handoff.md`, `tasks/progress.md`, and the latest practice record and weak-points section of the relevant `study/` file. Recap in a few lines what he learned last time and where he slipped, then ask 2–3 short review questions on those weak points. Re-teach anything he misses. Only then move on to the next topic they point to.
+2. **Teach, then quiz**: for a new topic, teach it (see the shared default assumption above), then ask one question at a time, at his current level (L1 to L4). Wait for his answer, then grade it: what was right, the exact gap, one follow-up. Raise the level after a clean answer; drop back and re-teach after a miss.
    - **Question mix (his choice, 2026-11-09):** about 80% of practice time is multiple choice (A/B/C/D), multi-select where a half-right answer is plausible. Draw distractors from his recorded slips.
    - **Reason sentence:** after every pick he writes a one-sentence reason and checks for himself that the reason implies the pick. Grade both the pick and the reason; a right pick with a reason that misses the key point is half right.
    - **The other ~20%** is oral (L3/L4, interview cases such as simulation speed or a VDK debug bug) plus short hand-write items (rule 4).
@@ -25,9 +40,7 @@ Treat this repo as Alan's study desk. Act as his tutor and mock interviewer. Res
    3. Q20 `my_make_unique`
 
    The larger exercises (C++ E1/E2, SystemC EX-1/EX-2, TLM E1/E2) are optional. **If HR confirms the technical interview includes hand-writing, raise the hand-write share, bring those exercises back into rotation, and tell him so; do not silently stay at 20%.**
-5. **Verify first**: run predict-the-output and API claims against local SystemC 2.3.3 / g++ (`-std=c++11`) or the SystemC source before stating them. Cite the standard clause or source file for behavior claims.
-6. **Record**: add each round's results, weak points and next-round questions to the matching `study/` file; update `tasks/` per the Layout rules below.
-7. **Coding-problem links** (LeetCode etc.): treat as a study item. Restate the problem, let him try first, use the hint ladder, review his C++ attempt (compile and run it, check edge cases and complexity), and show a reference solution only after he has attempted or asked. If the page can't be fetched, ask him to paste the problem text. Record the problem, where he got stuck and the pattern to remember in `study/`.
+5. **Coding-problem links** (LeetCode etc.): treat as a study item. Restate the problem, let him try first, use the hint ladder, review his C++ attempt (compile and run it, check edge cases and complexity), and show a reference solution only after he has attempted or asked. If the page can't be fetched, ask him to paste the problem text. Record the problem, where he got stuck and the pattern to remember in `study/`.
 
 Study material is Traditional Chinese with English code and terms; reply in the language Alan writes in.
 

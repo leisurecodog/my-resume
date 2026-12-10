@@ -6,12 +6,19 @@
 - 使用者已回答缺口問題，結論在 `progress.md`，並已寫進 `mediatek/prep-notes.md` 第三部分（缺口表）與第四部分（學習方向與建議）。
 - 已完成：四份履歷的 AMBA 措辭改為整合與 spec 閱讀層級（見 `progress.md`）；`prep-notes.md` 第三部分 CI/CD 說法已改為「個人專案自己架過 CI，工作上沒用過」。
 
-- **2026-11-09 起的題型**（Alan 自己選的，記在記憶 `quiz-multiple-choice.md`）：
+- **2026-12-10 起的學習模式（Alan 要求修改）**：
+  - `CLAUDE.md` Study mode 改為雙模式可切換，**預設為「純讀書模式（Reading mode）」**：直接講解主題與回答 Alan 的提問，**不做**開頭複習題、**不出**選擇／口述／手寫題、不卡提示階梯、不要求寫理由；問答釐清補回 `study/`。
+  - 說「切到測驗模式／考我／出題」才切換到原本的**測驗模式（Quiz mode）**（沿用 2026-11-09 的 80/20 規則）；說「切回讀書模式／純讀書」隨時切回。
+- **2026-11-09 起的題型（測驗模式用）**（Alan 自己選的，記在記憶 `quiz-multiple-choice.md`）：
   - 約 80% 是選擇題，可以複選，每題附一句理由，並由他自己檢查「理由推不推得出選擇」。
   - 約 20% 是口述和手寫。
   - 三份題庫已經照這個比例改好，題號沿用原本的，子題寫成 `Q11-a` 這種格式。
 
 ## Files touched
+- 2026-12-10（學習模式雙模式＋P3/P4 教學導讀）：
+  - `CLAUDE.md`：Study mode 改為 Reading mode（純讀書模式，預設）與 Quiz mode（測驗模式，切換啟用）雙模式。
+  - `study/soc-perf-model-quiz.md`：更新檔頭學習模式說明，新增教學導讀 P3（記憶體階層與 Cache，含本機 `g++ -std=c++11` 實跑的 conflict miss 範例）與 P4（SSD 記憶體階層：SRAM / DRAM / NVMe HMB / UFS 3.1 HPB）。
+  - `tasks/progress.md`、`tasks/handoff.md`。
 - 2026-11-18（VDK 職缺減為一份）：
   - 刪除 `JD/SystemC_TLM Modeling Engineer (VDK Virtual Platform) - 2｜聯發科技｜新竹縣－104 人力銀行.pdf`（104 93a5b 已下架）。保留 `SystemC_TLM Modeling Engineer (VDK Virtual Platform)｜…pdf`（896h2，2 年以上、1–2 人）。
   - `JD/fit-ranking.md`：#2 標為已下架、編號不重排；檔頭加註、截斷註記、逐項說明 A 級、缺口表 CI/CD 次數、投遞順序、補強影響同步。
@@ -60,6 +67,8 @@
 - `mediatek/resume-mediatek-vdk.tex`（加一條 bullet）與重新編譯的 `mediatek/resume-mediatek-vdk.pdf`
 
 ## Next steps
+- **2026-12-10 晚（純讀書模式進行中）**：已於 `study/soc-perf-model-quiz.md` 補上 **P3（記憶體階層與 Cache）** 與 **P4（SSD 記憶體階層：DRAM、DRAM-less HMB、UFS HPB）** 教學導讀並輸出給 Alan。目前在**純讀書模式**，等他針對 P3／P4 提問（問答釐清直接補回導讀）；若他說「繼續」且無問題，進下一主題 **12/12 Bus traffic、頻寬估算、Little's law 與 AXI outstanding**。第 2 輪留下的測驗待補項（P-MC5 / P-O2-a 複選理由、P-O2 口述）先擱置，等他主動切回測驗模式時再做。
+- **2026-12-10 perf model 第 2 輪已做完**（紀錄在 `study/soc-perf-model-quiz.md`「第 2 輪」）。下一輪見該段「下一輪」。三份履歷（`base/`、`mediatek/`、`phison/`）第 90 行已改成 "Profiled the NAND Flash Controller model"（Alan 同意，2026-12-10），**但 PDF 尚未重編**：本機目前找不到 pdflatex／latexmk（TeX Live 似乎不在了），PDF 仍是舊文字。裝回 TeX 後重編並確認 1 頁；`phison/` 的 PDF 檔名是 `resume-phison.pdf`（與 .tex 不同名）。弱點：複選題只寫沒選那項的理由；口述題被跳過一次（已提醒風險一次）。
 - **群聯 SoC 架構 8100 面試**（2026-12-09 收到邀約）：見 `phison/prep-soc-arch-8100.md`。竹南實體 2 小時，團隊是 SoC arch + Perf model；已回 HR 12/18、12/28、12/29，等確認；9 天計畫寫在 prep 檔尾。12/9 已做 C++ 暖身複習（R1–R3 全對，記在 cpp 題庫）並開始 `study/soc-perf-model-quiz.md` P1 教學；第 1 輪已做完 P1、P2、P-MC1–4、P-MC6、P-L1（結果與下一輪計畫在該檔「第 1 輪小結」）。下一步：複習 2–3 題 → P-MC5 → 口述 P-O2 → 12/11 記憶體階層與 cache。Alan 同時要自己寫投影片大綱。依檔內順序：專案投影片 → SystemC 效能建模 → cache/記憶體階層 → bus traffic 估算 → 功耗建模 → SSD 架構 → 筆試補強。新主題照 study mode 先教再考。
 - 朋友內推 MTK：履歷用 `mediatek/resume-mediatek-vdk.tex` 編出的 PDF，職缺只報 #1（896h2，2 年以上）、#4（8dfg1）、#5（91k46），#8（8gwrv）可選。#10、#12 不要用同一份投。注意 104 頁面寫「公司網站與 104 擇一投遞，勿重複傳送」，先問朋友是走內部推薦系統（本人還要上 careers.mediatek.com 補登）還是直接轉給 hiring manager，避免重複投遞拖慢審閱。
 - 履歷已於 2026-11-18 微調完（`mediatek/resume-mediatek-vdk.tex`，1 頁）。**不要**再加：SystemVerilog（只讀過 DV testbench 程式碼）、ACE（只知道是 coherence）、AT、cycle-accurate、工作上的 CI/CD、AI/NPU。**CHI 保留**：使用者讀的是 Arm CI-700 的 spec（CHI-based interconnect），屬「有點讀過」，口頭可以講交易流程但沒實作過 interconnect model；刻意不把 `CI-700` 寫進履歷（空間不足，且含糊的「熟悉」反而被抓）。被問時的標準答法：讀過 CI-700 spec、抓得到 CHI 交易流程，但沒有實作 interconnect model。目前同一份可投 #1／#4／#5；#8 偏弱（只有碩論的 PyTorch/CNN 可講）；#10、#12 不要用同一份投。下一步：等朋友回覆內推管道，必要時把履歷轉成 PDF 檔名 `Feng-An_Hsieh_Resume_MediaTek_ESL.pdf`。
