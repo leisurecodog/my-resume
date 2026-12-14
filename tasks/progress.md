@@ -1,6 +1,55 @@
 # Progress
 
 ## Done
+- 2026-12-14（睡前暫存進度）：今晚完成 P5 全章（§1–§3）、P6 全章（§1–§3，Tier 1 全數通關）與 P4 §1–§2；P4 §3（Double NAND Read）已帶讀但 Alan 說「先到這章，休息明天繼續」尚未明說看完，依硬規則保留 P4 §3 為待確認讀完（明天確認後接 P4 §4 NVMe HMB 機制與 AMAT 估算）。
+- 2026-12-14（P4 §2 確認讀完 → P4 §3 帶讀）：Alan 說「繼續」，確認 P4 §2 讀完。帶讀 P4 §3（DRAM-less SSD 省 BOM/面積 M.2 2230/待機功耗的動機，大範圍 4 KiB 隨機讀 SRAM L2P miss 時兩次相依 NAND 讀取的 Double Read 機制，區分單筆 miss 延遲近兩倍 vs 整體 IOPS 取決於命中率/跨 die 並行/其他瓶頸，以及為何循序讀因空間局部性幾乎不受影響），未改 study 檔；P4 §3 待確認讀完。
+- 2026-12-14（P4 §1 確認讀完 → P4 §2 帶讀）：Alan 說「繼續」，確認 P4 §1 讀完。帶讀 P4 §2（外掛 DRAM 兩大用途：① NAND out-of-place update 與 FTL L2P 映射表、`1 TiB ÷ 4 KiB × 4 B = 1 GiB` 即 `1/1024 ≈ 0.1%` 比例推導；② Write Buffer 湊 superpage / 吸收重複覆寫降 WAF，以及企業級 PLP 大電容斷電刷盤 vs 消費級 Flush/FUA + journal 差異），未改 study 檔；P4 §2 待確認讀完。
+- 2026-12-14（P6 §3 確認讀完 → P4 §1 帶讀）：Alan 說「next chapter」，確認 P6 §3 讀完（P6 全章與 Tier 1 全部完成）。依回補順序進 P4 §1（SSD Controller 的三層記憶體對照：片上 SRAM vs 板載外掛 DRAM vs 主機端 HMB 的位置、容量、延遲數量級 `10 ns / 50–100 ns / 1,000 ns / NAND 50,000 ns` 與分工），未改 study 檔；P4 §1 待確認讀完。
+- 2026-12-14（P6 §2 確認讀完 → P6 §3 帶讀）：Alan 說「繼續」，確認 P6 §2 讀完。帶讀 P6 §3（FCFS / Per-transaction RR vs DRR / Strict Priority / AXI4 QoS + Token Bucket Rate Limiter & Aging，AXI4 禁止提前終止與讀 RID 可交錯 vs 寫不可交錯，以及本機 C++11 實跑實驗 A `N=1/16/50/64` Knee point 與實驗 B 4-Master RR 反比 FCFS 慢、長 Burst 放大剩餘服務時間數據解析），未改 study 檔；P6 §3 待確認讀完。
+- 2026-12-14（P6 §1 確認讀完 → P6 §2 帶讀）：Alan 說「先繼續走」，確認 P6 §1 讀完。帶讀 Tier 1 核心 P6 §2（Little's Law 推導 `BDP = BW × RTT` 與 `Outstanding 下限 = ceil(BW × RTT / Burst_Bytes)`、區分在飛交易槽位 vs 預留完整回應空間 vs 串流消費 FIFO/ROB、50/60/75 筆與 Latency-bound / 負載 RTT 拉長 / Read Amplification 三大陷阱、128-bit AXI 7 筆反查算例與 `RVALID/RREADY` 三態波形診斷順序），未改 study 檔；P6 §2 待確認讀完。
+- 2026-12-14（P5 §3 確認讀完 → P6 §1 帶讀）：Alan 說「繼續」，確認 P5 §3 讀完（P5 全章完成）。帶讀 P6 §1（AXI 五通道獨立 VALID/READY 握手、Beat vs Burst 與 4 KiB 位址邊界限制、位址/資料分離支援 Multiple Outstanding、ARID/AWID 同方向同 ID 保序與跨 ID Out-of-Order 及 ROB 代價，附 AXI4/AXI4-Lite/APB/AHB-Lite/CHI 履歷防身精要與 doorbell 完成語意），未改 study 檔；P6 §1 待確認讀完。
+- 2026-12-14（群聯 8100 面試形式更新）：Alan 告知面試改為 **12/18（五）10:00 線上面試**（原為 9:30 竹南實體），同步 `phison/prep-soc-arch-8100.md` 與 `tasks/handoff.md`；閱讀停點不變（`P5 §3` 待確認讀完）。
+- 2026-12-14（P5 §2 確認讀完 → P5 §3 帶讀）：Alan 說「看完了」，確認 P5 §2 讀完。帶讀 P5 §3（Control Path vs Data Path 分離：4 B/8 B 低延遲控制流＋TCM＋32-bit APB/AHB/AXI-Lite vs 4 KB/16 KB 高吞吐 Zero-copy 資料流＋128/256-bit 主幹 AXI，區分共用佇列 HoL blocking 與共用匯流排不可搶佔剩餘服務時間），未改 study 檔；P5 §3 待確認讀完。
+- 2026-12-14（P5 §1 確認讀完 → P5 §2 帶讀）：Alan 說「看完了」，確認 P5 §1 讀完。帶讀 P5 §2（SSD 四大介面頻寬隨手算：全雙工 vs 半雙工總表、PCIe Gen4/5 x4 手算與小封包效率陷阱、片上 AXI 寬度×頻率選型、板載 DDR4/LPDDR4x MT/s 不乘 2 與半雙工雙趟繞行爆頻寬陷阱、後端 NAND `tR` vs `tIO` 多 Die/Way 交錯與 LDPC ECC / GC 開銷），未改 study 檔；P5 §2 待確認讀完。
+- 2026-12-14（P5 §1 帶讀）：依指定從 P5 §1（頻寬估算的三層折扣）開始回補帶讀（單位對齊 GB/s = B/ns 與 GB vs GiB、第一層 Line Encoding 與 ÷8、第二層協定與硬體開銷、第三層排隊餘裕與位址順序 vs 到達時間區分，附單通道 16 Gb/s 三層折扣數值對照），未改 study 檔；P5 §1 待確認讀完。
+- 2026-12-14（P11 全章確認讀完＋指定下次起點 P5 §1）：Alan 確認 P11 看完，指定之後從 P5 開始看；已將 P11（§1–§7）標為已讀完，下次「繼續學習」直接從 P5 §1（頻寬估算的三層折扣）單節帶讀（建議順序：P5 → P6 → P4 → P7 → P8，P12 留後）。
+- 2026-12-14（P11 §6 確認讀完 → P11 §7 帶讀）：Alan 說「看完了」，確認 P11 §6 讀完。帶讀 P11 §7（`static` 雙重語意、ELF 記憶體區段 `.text`/`.rodata`/`.data`/`.bss`/stack/heap、未初始化變數、`++i`/`i++` 與未定序 UB、`do-while` trace 奇偶翻轉陷阱、binary search 防溢位中點、三指標反轉 linked list 觀念與 P11 常見陷阱收尾，本機 clang C11 實測）；P11 §7 待確認讀完。
+- 2026-12-14（P11 §5 確認讀完 → P11 §6 帶讀）：Alan 說「看完了」，確認 P11 §5 讀完。帶讀 P11 §6（`volatile` 保留抽象機存取語意、本機 arm64 `-O2` 組語對照 `wait_plain` vs `wait_vol` vs `(*p)++`、不保證原子性／記憶體順序／cache 一致性）；P11 §6 待確認讀完。
+- 2026-12-14（P11 §4 確認讀完 → P11 §5 帶讀）：Alan 說「看完了」，確認 P11 §4 讀完。帶讀 P11 §5（Little-endian vs Big-endian 記憶體佈局、`unsigned char*` / `memcpy` vs C/C++ `union` type punning 差異、數值位移與記憶體端序的區別，本機 clang C11 實測）；P11 §5 待確認讀完。
+- 2026-12-14（P11 §3 確認讀完 → P11 §4 帶讀）：Alan 說「看完了」，確認 P11 §3 讀完。帶讀 P11 §4（`arr + 1` vs `&arr + 1` 步長、`one-past` 規則、`sizeof(arr)` vs `sizeof(&arr)` 與函式陣列參數退化、`const int *p` vs `int *const p`，本機 clang C11 實測）；P11 §4 待確認讀完。
+- 2026-12-14（P11 §2 確認讀完 → P11 §3 帶讀）：Alan 說「next」，確認 P11 §2 讀完。帶讀 P11 §3（自然對齊兩條規則、arm64 vs i386 ABI 對照、`packed` 未對齊指標風險、`offsetof` + `_Static_assert` 核對 register map 佈局，本機 clang C11 實測）；P11 §3 待確認讀完。
+- 2026-12-14（P11 §1 確認讀完 → P11 §2 帶讀）：Alan 說「繼續」，確認 P11 §1 讀完。帶讀 P11 §2（Macro 詞元替換、內外層括號陷阱、重複求值與 `i++` 未定序 UB、`static inline` 替代方案，本機 clang C11 實跑核對）；P11 §2 待確認讀完。
+- 2026-12-14（P10 確認讀完 → P11 §1 帶讀）：Alan 說「下一章」，確認 P10 §5 讀完（P10 全章完成）。進 P11 §1（Bit 操作四件套與多位元欄位），以 8-bit 二進位對照與本機 clang C11 驗證數字帶讀 set/clear/toggle/get、`1u` 與有號位移陷阱、多位元 `get_field`/`set_field`、`v & (v-1)` 與 2 的冪判斷；P11 §1 待確認讀完。
+- 2026-12-14（P10 §5 重讀）：依 Alan 要求從頭完整重帶讀 P10 §5（五步答題框架、三種壓力判準、仲裁策略與 HoL blocking vs 不可搶占長 burst、credit 流控、三類衝突與破除 deadlock、SSD 共用 DRAM 頻寬預算與 2 ms 突發算例、Average Latency vs 平均服務時間）；P10 §5 仍待 Alan 確認讀完。
+- 2026-12-14（P10 §5 章末續讀）：接續 P10 §5 章末停點，釐清 Average Latency（`W = Wq + S`，請求到完成的平均延遲，含排隊等待）與平均服務時間（`S`，單筆佔用資源的時間）在 `ρ = λ × S`、`L = λ × W` 與仲裁比較中的差別，並補回 `study/soc-perf-model-quiz.md` P10 §5；P10 §5 仍待 Alan 確認讀完後再進 P11 §1。
+- Alan 指定停在 P10 §5 章末，下次從此處續讀；§5 待確認，P11 尚未開始。續讀位置已記入 `tasks/handoff.md`。
+- 2026-12-13（群聯 8100 反問）：整理「最近一次用模型做的決策 → 這個缺負責哪一段 → 前三個月的成果」與備選追問。P1 補模型用途、時序精度、LT／AT 及校正與共同模擬的區別。閱讀停點不變。
+- P10 §5：Alan 確認 §4 讀完；以 SSD 共用 DRAM 帶讀頻寬預算、仲裁與驗證，§5 待確認。
+- P10 §4：Alan 確認 §3 讀完；以 ECC → DMA 帶讀 valid／ready、背壓、bubble 和 FIFO 深度取捨，§4 待確認。
+- P10 §3：Alan 確認 §2 讀完；帶讀三類 hazard、load-use 轉送時序與 CPI，§3 待確認。
+- P10 §2：Alan 確認 §1 讀完；帶讀切級、暫存器開銷、最慢級與短批次比較，§2 待確認。
+- P10 §1：Alan 確認 P9 §8 讀完，P9 完成。帶讀三級 pipeline 的 latency、II、穩態與短批次 throughput；P10 §1 待確認。
+- P9 §8：Alan 確認 §7 讀完；以 NAND controller 帶讀中斷、W1C 競態與合併延遲，§8 待確認。
+- P9 §7：Alan 確認 §6 讀完；帶讀客製化 MMU，補 DMA 循環讀取 8 MiB 的頁大小與保護取捨，§7 待確認。
+- P9 §6：Alan 確認 §5 讀完；以 IOTLB 範例分開估算平均延遲和共享 DRAM 流量，§6 待確認。
+- P9 §5 問答：補 48-bit IOVA 四層頁表推導，對照 §2 兩層例；§5 待確認。
+- 2026-12-13（P9 §5）：Alan 確認 §4 讀完；帶讀 IOMMU，補 NVMe Read 跨頁映射例，§5 待確認。
+- 2026-12-13（P9 §4 續讀）：補同一批位址交換迴圈順序的 TLB 命中率手算；§4 待確認讀完。
+- 2026-12-13（群聯 8100 JD 對照）：P1–P3 已讀，P-L1 與有負載 RTT 估算答對，不能據此視為 P5–P6 全部掌握。面試準備的主要缺口是把 NAND controller 經驗串成效能／資源取捨、演算法的軟硬體分工和功耗估算。僅評估，未改讀書計畫或閱讀進度。
+- 2026-12-13（群聯 8100 面試範圍）：未核實 8100 指定 AMBA 原題。Alan 只詢問可能性，P6 §1–§2 的 AXI4／Lite、APB、AHB-Lite、CHI 比較僅供備查，不新增讀書項目或改動閱讀進度。
+- 2026-12-13（群聯 8100 教材查核）：核對 P9 §2–§3 與其餘導讀、題解。修正 A/D 解讀、page fault 處理、PTE 編號、固定流量排隊、RFO、HMB、AXI4 回應順序、功率與休眠、C 和 CDC 等說法。P-MC1–27 答案字母不變。依規格、原始碼與手算查核，未重跑歷史實驗；不推進閱讀進度。
+- 2026-12-12（P6 交叉複核）：修正把 `BW × RTT` 當成通用 FIFO／ROB 容量下限的說法；完整回應預留是特定 credit 策略，串流消費是反例。修正 64 槽只能涵蓋 60 筆、不能涵蓋 75 筆的白板說明；P-O3 題目與閱讀進度不變。
+- 2026-12-12（教材複核）：確認 21 題答案不變；釐清 P9 計時、P10 理想 throughput、P12 不停寫估算及 H3 假設，P11 欄位示例改成合法 C11；P-O3 補齊 outstanding 算術輸入。準備檔區分投影片練習長度與正式要求。閱讀進度不變。
+- 2026-12-12（AGY 交接完成）：獨立核對 P9–P12、21 道選擇題、4 道口述與 4 道手寫題；修正轉換成本、CPU fault／裝置 IRQ、W1C、pipeline／FIFO 前提、C／ABI、CDC 與 H3/H4 測試。原答案字母不變。核對兩篇 Dcard 原帖：2024 同職稱確實提到 MMU／Pipeline；2026 跨部門提到並行資料量估算與除錯，不是多元件衝突原題。同步教材與 `phison/prep-soc-arch-8100.md`，閱讀進度不變。
+- 2026-12-12（P3 讀完）：Alan 表示 P3「大概讀完了」，P3 標為已讀；下一節 P4（SSD 記憶體階層與 HMB/HPB）。
+- 2026-12-12（P3 false sharing）：補 false sharing 詳解與本機實測；P3 待確認讀完。
+- 2026-12-12（P3 問答續）：補 Tag／4-way 迷你例、RFO 詳解與流量實跑、P3 §7 其他注意點；P3 待確認讀完，未進 P4。
+- 2026-12-12（純讀書模式續讀）：P1–P2 已確認讀完；P3 已有 Alan 對 Tag、4-way、RFO、non-cacheable DMA 的問答，不是尚未開始。本輪接續 P3 章末的 DMA 一致性，核對 Linux DMA Mapping Guide 與 memory barriers 文件，補回 buffer 交接及 descriptor／doorbell 順序；P3 待確認讀完，未進 P4。
+- 2026-12-12（網路面試情報＋補教材，教材已寫入／Alan 尚未讀）：Alan 告知群聯 SoC 架構 8100 面試為**下週五 12/18 9:30**，請查網路上考什麼。派 2 個研究 subagent＋自己補查（結果全是 `search_web` 搜尋摘要轉述，**原帖未開啟核對**，已在檔案內標明）。主要發現：2024 Dcard「群聯 - SoC架構設計工程師8100」摘要說考過 **Virtual Memory／MMU** 與 **Pipeline／Throughput 白板題**；2026 夏 Dcard Arch／FW 說先寫專業考卷、口試問多元件衝突處理；1111 同代號 8100 JD 列有 customized-MMU 與 interrupt mechanism。依此新增：`study/soc-perf-model-quiz.md` 教學導讀 **P9**（VM／MMU／TLB／IOMMU／IP 中斷）、**P10**（pipeline／throughput／contention）、**P11**（C 筆試防身）、**P12**（CDC／Async FIFO／setup-hold／FIFO 深度）；選擇題 P-MC7–P-MC27；口述 P-O3–P-O6；手寫 H1–H4；`phison/prep-soc-arch-8100.md` 加入面試情報表、缺口表三列、6 天重排建議。程式與數字用本機 Apple clang 17（`-std=c++11`）實跑；本機無 iverilog／Verilator，未驗證 Verilog。
+- 2026-12-12（純讀書模式進度）：Alan 完成 **`P2`（排隊理論最小工具箱）** 閱讀與 `λ`、`Wq` 公式拆解釐清（已補回 `study/soc-perf-model-quiz.md`）；睡前明確告知 **`P3` 尚未看**，下次直接從 `P3` 開始單獨帶讀（`P3–P8` 皆為尚未讀）。
+- 2026-12-11 晚（閱讀進度校正）：經 Alan 指出前面章節皆尚未讀到，核對紀錄後確認 P3–P8 僅為題庫教材預先整理完畢，**Alan 實際閱讀進度仍停在 `P2` 結束（P3–P8 皆尚未讀）**。已於 `tasks/handoff.md` 拆分「題庫教材進度」與「實際閱讀進度表」，並將防呆教訓記回 `tasks/learnings.md`（之後一次只帶讀一小節，確認讀完才推進）。
+- 2026-12-11（純讀書模式＋P7/P8 教學導讀，教材已寫入／尚未讀）：依純讀書模式接續群聯 8100 的 12/13 主題，在 `study/soc-perf-model-quiz.md` 新增教學導讀 **P7（CMOS 功耗基礎 `P = αCV²f + P_leak`、Power vs Energy 與只降頻不降壓陷阱、Clock Gating / Power Gating / DVFS 配套與切換順序、Thermal Runaway 與 Break-even Time）** 與 **P8（SystemC 事件驅動兩層功耗建模 State Power + Energy-per-Transaction、參數來源與校正、SSD Multi-Die Power Credit 削峰、PCIe L0/L1/L1.1/L1.2、NVMe PS0–PS4 與 APST `0Ch`、UFS `UFS-Sleep` 與 M-PHY `Hibern8`，附本機 `/usr/bin/g++ -std=c++11` 實測 Power vs Energy 與自主休眠 Timeout 取捨範例）**。
+- 2026-12-11（純讀書模式＋P5/P6 教學導讀）：依純讀書模式接續群聯 8100 的 12/12 主題，在 `study/soc-perf-model-quiz.md` 新增教學導讀 **P5（Bus Traffic 與端到端頻寬估算：三層折扣、PCIe Gen4/5、片上 AXI、DRAM 雙趟流量陷阱、NAND Channel/Die 交錯與 ECC/GC 開銷、Control/Data Path 分離）** 與 **P6（AXI 五通道與 4 KB 邊界、Little's law 反推 Outstanding 筆數與 BDP Buffer 容量、FCFS / 4-Master Transaction-RR / Strict Priority 仲裁與長 Burst HoL blocking 本機 C++11 實測）**。
 - 2026-12-10（學習模式調整＋P3/P4 教學導讀）：`CLAUDE.md` Study mode 改為雙模式可切換——**純讀書模式（Reading mode，預設）**（直接講解＋隨時提問，不出題、不卡複習題、不要求寫理由）與**測驗模式（Quiz mode，保留原本 80/20 選擇題＋一句理由＋口述／手寫輪替）**，自然語言隨時切換。依純讀書模式接續群聯 8100 進度，在 `study/soc-perf-model-quiz.md` 新增教學導讀 **P3（記憶體階層與 Cache：Tag/Index/Offset、3C 與本機 C++11 conflict miss 實測、Write Policy、AMAT、DMA cache coherency）** 與 **P4（SSD 記憶體階層：Controller SRAM、外掛 DRAM L2P/Write Buffer、DRAM-less Double Read、NVMe HMB 與 UFS 3.1 HPB 對照）**。
 - 2026-12-10：**事實更正**：simulation speed 優化（profiling＋per-cycle `wait()` 改粗）是在 **NAND controller model** 上做的，不是 msg IP。原本每個 cycle `wait()` 等 timer，改成等固定時間；profiling 也在 NAND controller 上做。三份履歷第 90 行（`base/`、`mediatek/`、`phison/`）仍寫 "messaging IP model"，待 Alan 同意後改；`progress.md` 舊條目（10-13、line「Simulation speed 案例（msg IP）」）與 `systemc-core-quiz.md` L4-1 以此為準。
 - 2026-12-09：已回 HR 面試時段 12/18 9:30、12/28 13:00、12/29 9:30（Alan 自己寄出），等 HR 確認。同日開始 perf model 第 1 輪（`study/soc-perf-model-quiz.md`），C++ 暖身 R1–R3 全對。收到群聯「SoC架構設計工程師8100」面試邀約。JD 文字、吻合/缺口、網路上的面試形式、準備順序寫在 `phison/prep-soc-arch-8100.md`。此職缺偏通用 SoC 架構（SSD/UFS/AI），比 fit-ranking #7/#9 的 AI/SoC 更合；尚未加入 fit-ranking，面試日期與形式待 Alan 確認。
@@ -64,6 +113,15 @@
 - 2026-10-13: 使用者回答 `mediatek/prep-notes.md` 第二部分的自我檢查問題（見下方結論）。
 
 ## In progress
+  - 2026-12-13（P9 §4 帶讀）：§3 確認讀完；講完 §4 TLB（照教材內容講解，數字沿用教材已驗證的模擬輸出）。待確認後進 §5 IOMMU。
+  - 2026-12-13（P9 §3 問答）：答 SIGSEGV vs SIGBUS（本機實測）與 fault 成本（M4 實測 minor fault 約 1.2–2 µs/頁，熱機約 10 ns/頁），已補進 study。§3 仍待 Alan 確認讀完。
+  - 2026-12-13（P9 §3 帶讀）：講完 PTE 欄位、page fault 是同步例外、demand paging / COW / 非法存取三種情況；本機實測 demand paging。待 Alan 確認後進 §4 TLB。
+  - 2026-12-13（P9 §2 確認讀完）：Alan 確認 §2 讀完。他對 TLB 沒印象：確實未教，只在 §2 順帶提到，已給一句預告，正式內容在 §4。下次進 §3。
+  - 2026-12-13（P9 §2 續讀 2）：帶讀 page walk（CR3→PDE→PTE→資料，3 次相依讀取）、`0x12345007` 拆法、AArch64 9+9+9+9+12。§2 內容講完，待 Alan 確認讀完後進 §3。
+  - 2026-12-13（P9 §2 續讀）：帶讀 10-bit index、`>>22` / `&0x3FF` 與商餘數對應、兩層省空間對照表。下次接 page walk。§2 尚未確認讀完。
+  - 2026-12-13（P9 §2 睡前暫存）：停在頁表容量：表本身占一頁，`4096 B ÷ 4 B/筆 = 1024 筆`，可映射 4 MiB。已用前 16 B 說明 `PTE[3]` 的位置。§2 尚未確認讀完，下次接 1024 筆與 10-bit Index 的關係。
+  - 2026-12-12（P9 §2 重讀）：改用純文字重講位址轉換，補 `1027 ÷ 1024` 的商與餘數、跨頁時從 `PTE[3]` 換到 `PTE[4]` 的例子。§2 待確認，未進 §3。
+  - 2026-12-12（群聯 8100 純讀書模式）：P3 後先讀 P9。§1 已讀完；核對 Intel 與 xv6、修正 §1 權限泛化後，**§2（位址轉換）** 接續帶讀兩層頁表的 8／12 KiB 用量差異、`0x00403ABC` 走表與存取成本，待確認讀完。P4–P8 暫跳過，未讀。
   - 使用者要依序做新題：C++ 第零模組 L1→L2（L2-4 要自己寫並貼來 review），SystemC 核心 L1→L4；L3-1、L4-1 第 3 點要用自己的案例回答，不要替使用者編。
   - C++11/14 考題已整理完畢（`study/cpp11-14-quiz.md`），進行題目演練並搭配 `tasks/learning-plan.md`「第 1 項：C++11/14 最小練習」的 4 步動手練習。
   - TLM-2.0 複習中：LT (`b_transport`)、Quantum (temporal decoupling)、DMI。2026-10-20 口試已過一輪（見 Done），剩下補每個概念的具體情境，並用 C++ 練習第 4 步實作驗證。

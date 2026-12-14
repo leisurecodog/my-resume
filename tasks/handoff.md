@@ -9,12 +9,86 @@
 - **2026-12-10 起的學習模式（Alan 要求修改）**：
   - `CLAUDE.md` Study mode 改為雙模式可切換，**預設為「純讀書模式（Reading mode）」**：直接講解主題與回答 Alan 的提問，**不做**開頭複習題、**不出**選擇／口述／手寫題、不卡提示階梯、不要求寫理由；問答釐清補回 `study/`。
   - 說「切到測驗模式／考我／出題」才切換到原本的**測驗模式（Quiz mode）**（沿用 2026-11-09 的 80/20 規則）；說「切回讀書模式／純讀書」隨時切回。
+- **教學圖示**：Alan 回報聊天中的 SVG 都沒顯示。改用純文字等寬圖或 Markdown 表格。P9 §2 的 `PDE[1]` 指向第二層表起點，不要把箭頭畫到 `PTE[1]`。
+- **Alan 實際閱讀進度 vs 題庫教材進度（以此為準）**：
+  - **`study/soc-perf-model-quiz.md`（群聯 8100 主線）**：
+    - **已確認讀過**：`P1`（Perf vs Functional Model）、`P2`（排隊理論最小工具箱，2026-12-12 確認讀完）、`P3`（記憶體階層與 Cache，2026-12-12 Alan 表示「大概讀完了」；含 Tag、4-way、RFO、non-cacheable DMA、false sharing 問答）。
+    - **P9、P10、P11、`P5`、`P6` 與 `P4 §1–§2` 已確認讀完（Tier 1 全數完成）**。**目前停點：`P4 §3`（DRAM-less SSD 的 Double NAND Read 問題）已帶讀、待 Alan 確認讀完**（確認後接 `P4 §4` NVMe HMB 機制與 AMAT 估算；`P4 §3–§5`、`P7`、`P8` 與 `P12` 尚未確認讀完，回補順序 `P4 → P7 → P8`，`P12` 留最後有餘裕再看）。
+  - **其他題庫（備查）**：`cpp11-14-quiz.md` 讀／練到 G1–G3（G4–G12 未讀，L2-4 未交稿）；`tlm-quiz.md` 口試過 Q1–Q5（T1–T11 導讀與 AT 未讀）；`systemc-core-quiz.md` T1–T11 導讀未讀。
+  - **推進硬規則**：新 session 說「繼續學習／繼續」時，從第一個尚未確認讀完的小節的最新停點接續，**一次只講一小節**；只有 Alan 明確說看完／進下一節，才標為已讀完。教材已寫入或曾帶讀都不算已讀完。
 - **2026-11-09 起的題型（測驗模式用）**（Alan 自己選的，記在記憶 `quiz-multiple-choice.md`）：
   - 約 80% 是選擇題，可以複選，每題附一句理由，並由他自己檢查「理由推不推得出選擇」。
   - 約 20% 是口述和手寫。
   - 三份題庫已經照這個比例改好，題號沿用原本的，子題寫成 `Q11-a` 這種格式。
 
 ## Files touched
+- 2026-12-14（睡前暫存）：Alan 休息明天繼續；今晚已確認讀完 P5 全章、P6 全章、P4 §1–§2，P4 §3 已帶讀待明天確認讀完（確認後接 P4 §4）；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- 2026-12-14（P4 §3 帶讀）：P4 §2 標為已讀完；帶讀 P4 §3（DRAM-less SSD 與 Double NAND Read 問題），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P4 §3 待確認讀完。
+- 2026-12-14（P4 §2 帶讀）：P4 §1 標為已讀完；帶讀 P4 §2（外掛 DRAM 兩大用途：`1 GB / 1 TB` L2P 映射表推導與 Write Buffer / PLP 斷電保護），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P4 §2 待確認讀完。
+- 2026-12-14（P4 §1 帶讀）：P6 §3 標為已讀完（P6 全章完成）；帶讀 P4 §1（SSD Controller 的三層記憶體對照：SRAM / 外掛 DRAM / HMB），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P4 §1 待確認讀完。
+- 2026-12-14（P6 §3 帶讀）：P6 §2 標為已讀完；帶讀 P6 §3（Arbitration 四種策略、per-transaction RR 陷阱、長 Burst 剩餘服務時間與 C++11 實跑實驗 A/B 解析），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P6 §3 待確認讀完。
+- 2026-12-14（P6 §2 帶讀）：P6 §1 標為已讀完；帶讀 P6 §2（Little's Law 反推 AXI Outstanding 筆數、回應緩衝區分與波形三態瓶頸診斷），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P6 §2 待確認讀完。
+- 2026-12-14（P6 §1 帶讀）：P5 §3 標為已讀完（P5 全章完成）；帶讀 P6 §1（AXI 五通道、4 KiB 邊界、Multiple Outstanding、ID/Out-of-Order 與 AMBA 延伸對照），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P6 §1 待確認讀完。
+- 2026-12-14（面試時段／形式更新）：Alan 告知群聯 8100 面試改為 **12/18（五）10:00 線上面試**（原為 9:30 竹南實體）；同步 `phison/prep-soc-arch-8100.md`、`tasks/handoff.md`、`tasks/progress.md`。閱讀停點不變（`P5 §3` 待確認讀完）。
+- 2026-12-14（P5 §3 帶讀）：P5 §2 標為已讀完；帶讀 P5 §3（Control Path vs Data Path 分離），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P5 §3 待確認讀完。
+- 2026-12-14（P5 §2 帶讀）：P5 §1 標為已讀完；帶讀 P5 §2（SSD 四大介面頻寬隨手算：PCIe / AXI / DRAM / NAND），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P5 §2 待確認讀完。
+- 2026-12-14（P5 §1 帶讀）：從 P5 §1（頻寬估算的三層折扣）開始回補帶讀，未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P5 §1 待確認讀完。
+- 2026-12-14（暫存進度：P11 確認讀完，下次接 P5 §1）：Alan 指定記錄 P11 已讀完、之後從 P5 開始看；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P5 尚未開始帶讀。
+- 2026-12-14（P11 §7 帶讀）：P11 §6 標為已讀完；帶讀 P11 §7（其他快問快答＋Trace 例題＋P11 常見陷阱），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`。P11 §7 待確認讀完。
+- 2026-12-14（P11 §6 帶讀）：P11 §5 標為已讀完；帶讀 P11 §6（`volatile`：保證與不保證），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`。P11 §6 待確認讀完。
+- 2026-12-14（P11 §5 帶讀）：P11 §4 標為已讀完；帶讀 P11 §5（字節序 Endianness），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`。P11 §5 待確認讀完。
+- 2026-12-14（P11 §4 帶讀）：P11 §3 標為已讀完；帶讀 P11 §4（指標算術與 `const`），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`。P11 §4 待確認讀完。
+- 2026-12-14（P11 §3 帶讀）：P11 §2 標為已讀完；帶讀 P11 §3（`struct` 對齊與 `sizeof`），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`。P11 §3 待確認讀完。
+- 2026-12-14（P11 §2 帶讀）：P11 §1 標為已讀完；帶讀 P11 §2（Macro 展開陷阱），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`。P11 §2 待確認讀完。
+- 2026-12-14（P11 §1 帶讀）：Alan 確認進下一章，P10 標為已讀完；帶讀 P11 §1（Bit 操作四件套、位移 UB/實作定義陷阱、多位元欄位遮罩、`v & (v-1)`），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`。P11 §1 待確認讀完。
+- 2026-12-14（P10 §5 重讀）：完整重帶讀 P10 §5，`study/soc-perf-model-quiz.md` P10 §5 補 credit 流控與 SSD DRAM 雙趟／流控點註記；同步 `tasks/progress.md`、`tasks/handoff.md`。P10 §5 待 Alan 確認讀完。
+- 2026-12-14（P10 §5 章末釐清）：`study/soc-perf-model-quiz.md` P10 §5 補 Average Latency（含排隊等待）與平均服務時間的區別；同步 `tasks/progress.md`、`tasks/handoff.md`。P10 §5 待 Alan 確認讀完。
+- 群聯 8100 反問：`phison/prep-soc-arch-8100.md` 的「面試最後的反問」可供面試前挑題；`study/soc-perf-model-quiz.md` P1 補建模用語；同步 `tasks/progress.md`、`tasks/handoff.md`。純讀書仍停在 P10 §5，未新增練習。
+- P10 §5：`study/soc-perf-model-quiz.md` 補 SSD 共用 DRAM 頻寬預算；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- P10 §4：`study/soc-perf-model-quiz.md` 補 ECC → DMA 五拍握手例；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- P10 §3：`study/soc-perf-model-quiz.md` 補五級管線 load-use 時序；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- P10 §2：`study/soc-perf-model-quiz.md` 補短批次與固定時脈比較；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- P10 範圍確認：Alan 問的計組三類 hazard 與 CPI 已排在 §3；本次只更新 `tasks/handoff.md`，停在 §1，未跳節。
+- P10 §1：`study/soc-perf-model-quiz.md` 補三級管線時間例；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- P9 §8：`study/soc-perf-model-quiz.md` 補 NAND completion 合併時間例；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- P9 §7：`study/soc-perf-model-quiz.md` 補 DMA 設計案例；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- P9 §6：`study/soc-perf-model-quiz.md` 補 IOTLB 延遲與流量例；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- P9 §5 問答：`study/soc-perf-model-quiz.md` 補四層推導；同步 `tasks/progress.md`、`tasks/handoff.md`。停在 §5。
+- 2026-12-13（P9 §5）：`study/soc-perf-model-quiz.md` 補 NVMe Read 跨頁例；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- 2026-12-13（P9 §4 續讀）：`study/soc-perf-model-quiz.md`、`tasks/progress.md`、`tasks/handoff.md`。
+- 2026-12-13（JD 準備度評估）：`tasks/progress.md`、`tasks/handoff.md`。建議用既有 NAND controller 案例連結 P5–P6、P8 與專案說明，區分做過的功能模型與假設的架構分析。這是建議，非新增待辦；接續閱讀仍以實際停點為準。
+- 2026-12-13（bus protocol 問答）：Alan 只是詢問可能性，沒有要求新增讀書項目。`phison/prep-soc-arch-8100.md` 與 `study/soc-perf-model-quiz.md` P6 的協定比較僅供備查，不自動排入進度；原有 bus traffic 分析照舊。同步 `tasks/progress.md`、`tasks/handoff.md`，閱讀停點不變。
+- 2026-12-13（教材查核）：`study/soc-perf-model-quiz.md`、`tasks/progress.md`、`tasks/handoff.md`、`tasks/lesson.md`。P9 §3 注意：`A/D` 是個別表項的狀態，不能證明實體頁從未被存取；`ru_minflt` 不是 TLB miss 計數。保留原本範例和實測輸出。
+- 2026-12-13（P9 §4 帶讀）：講 TLB 定義、命中≠合法、miss≠fault、平均轉換時間、reach、LRU 循環掃 65 頁 0%、大頁、invalidation／shootdown／ASID。未改 study 檔。
+- 2026-12-13（P9 §3 問答）：`study/soc-perf-model-quiz.md` §3 補兩則問答（signal 種類、fault 成本實測）。第 2、3 輪無 fault 卻慢的原因未查明。
+- 2026-12-13（P9 §3 帶讀）：`study/soc-perf-model-quiz.md` P9 §3 加白話補充（x86 PTE 欄位、#PF 流程、例外 vs IRQ、本機 demand paging 實測 4096/0 次 fault、16 KiB 頁）。
+- 2026-12-13（P9 §2 確認讀完）：Alan 確認讀完；澄清 TLB 尚未教（屬 §4）。
+- 2026-12-13（P9 §2 續讀 2）：帶讀 page walk、PTE 原值、64-bit 對照，§2 內容講完。
+- 2026-12-13（P9 §2 續讀）：帶讀 10-bit index 與兩層省空間對照，未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- 2026-12-13（睡前暫存）：`tasks/progress.md`、`tasks/handoff.md` 記錄 P9 §2 的停點與接續位置。
+- 2026-12-13（P9 §2 問答）：`study/soc-perf-model-quiz.md` 區分放頁表的空間與被映射的資料頁，說明一張表占一頁的前提；同步 `tasks/progress.md`、`tasks/handoff.md`。
+- 2026-12-12（P9 §2 與複核）：`study/soc-perf-model-quiz.md` 補兩層查表、PTE 原值、頁內與 cache line 位移的區別，修正 §1 R／W／X 適用範圍；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/lesson.md`。
+- 2026-12-12（P9 §1 開始）：`study/soc-perf-model-quiz.md` 補跨行程同 VA、跨頁 buffer 與共享例子；`phison/prep-soc-arch-8100.md`、`tasks/task.md`、`tasks/progress.md`、`tasks/handoff.md` 同步閱讀順序。
+- 2026-12-12（P6 交叉複核）：`study/soc-perf-model-quiz.md` §2 分開算在飛交易、完整回應預留與 FIFO／ROB；P-O3 的 7 筆下限不變，不代表要存 7 筆 payload。
+- 2026-12-12（教材複核）：P9–P12 主結論與 21 題答案維持；補清 FIFO 無背壓估算、IRQ 計時起點、P11 C 範例與 H3 適用範圍；P-O3 補齊算 outstanding 的數值。閱讀進度不變。
+- 2026-12-12（續完 AGY 擱置的技術審查）：`study/soc-perf-model-quiz.md` 修訂 P9–P12、P-MC7–P-MC27、P-O3–P-O6、H1–H4；`phison/prep-soc-arch-8100.md` 補原帖證據與修正優先序理由。這是備課，未推進 Alan 的閱讀位置。
+- 2026-12-12（P3 false sharing）：P3 §7 後新增 False sharing 詳解（MESI 最小版、本機 M4 實測 packed 1237 ms vs padded 336 ms、128 B line、C++11 aligned new 陷阱、SSD FW 例）。P3 仍待確認讀完。
+- 2026-12-12（P3 問答續）：`study/soc-perf-model-quiz.md` P3 新增 Tag 迷你例、4-way 迷你例（本機實跑）、RFO 詳解（本機流量模擬）、§7「其他要注意的點」（line size、PLRU、false sharing、TCM、perf model 怎麼建 cache）。P3 仍待 Alan 確認讀完。
+- 2026-12-12（接續 P3）：`study/soc-perf-model-quiz.md` §6 對照 Linux DMA 文件釐清 cache 維護與裝置可見順序；同步 `tasks/handoff.md`、`tasks/progress.md`。P3 已帶讀到章末，待 Alan 確認。
+- 2026-12-12 下午（8100 面試情報補教材）：
+  - `study/soc-perf-model-quiz.md`：新增教學導讀 P9–P12、選擇題 P-MC7–P-MC27、口述 P-O3–P-O6、手寫題 H1–H4（含可編譯骨架）、練習紀錄末尾的補充說明；檔頭加一句 P9–P12 用純 C++11 實跑。
+  - `phison/prep-soc-arch-8100.md`：新增「2026-12-12 補查」面試情報表（含來源限制）、缺口表三列（MMU／Pipeline／衝突情境／中斷）、檔尾「重排建議」。
+  - `tasks/progress.md`、`tasks/handoff.md`。
+  - 未 commit。
+- 2026-12-11 晚（實際閱讀進度校正與教訓記錄）：
+  - `tasks/handoff.md`、`tasks/progress.md`：拆分「題庫教材已寫好（P1–P8）」與「Alan 實際閱讀進度（僅 P1–P2 已確認，P3–P8 全部標回尚未讀）」，並改為一次只帶讀一小節、確認讀完才推進。
+  - `tasks/learnings.md`：記錄跨 session 誤把已寫入題庫當成已讀完的教訓與防呆規則。
+- 2026-12-11（純讀書模式＋P7/P8 教學導讀）：
+  - `study/soc-perf-model-quiz.md`：新增教學導讀 P7（CMOS 功耗基礎 `P = αCV²f + P_leak`、Power vs Energy、Clock/Power Gating、DVFS 與切換順序）與 P8（SystemC 事件驅動兩層功耗建模、SSD Multi-Die Power Credit 削峰、PCIe L1.1/L1.2、NVMe PS0–PS4 與 APST `0Ch`、UFS `UFS-Sleep` 與 M-PHY `Hibern8`，附本機 `/usr/bin/g++ -std=c++11` 實測範例）。
+  - `tasks/progress.md`、`tasks/handoff.md`。
+- 2026-12-11（純讀書模式＋P5/P6 教學導讀）：
+  - `study/soc-perf-model-quiz.md`：新增教學導讀 P5（Bus Traffic 與 PCIe/AXI/DRAM/NAND 端到端頻寬估算、Control vs Data Path 分離）與 P6（AXI 五通道、Little's law 反推 Outstanding 與 BDP Buffer、FCFS/RR/Strict Priority 仲裁與長 Burst HoL blocking，附本機 `/usr/bin/g++ -std=c++11` 實測範例）。
+  - `tasks/progress.md`、`tasks/handoff.md`。
 - 2026-12-10（學習模式雙模式＋P3/P4 教學導讀）：
   - `CLAUDE.md`：Study mode 改為 Reading mode（純讀書模式，預設）與 Quiz mode（測驗模式，切換啟用）雙模式。
   - `study/soc-perf-model-quiz.md`：更新檔頭學習模式說明，新增教學導讀 P3（記憶體階層與 Cache，含本機 `g++ -std=c++11` 實跑的 conflict miss 範例）與 P4（SSD 記憶體階層：SRAM / DRAM / NVMe HMB / UFS 3.1 HPB）。
@@ -67,7 +141,9 @@
 - `mediatek/resume-mediatek-vdk.tex`（加一條 bullet）與重新編譯的 `mediatek/resume-mediatek-vdk.pdf`
 
 ## Next steps
-- **2026-12-10 晚（純讀書模式進行中）**：已於 `study/soc-perf-model-quiz.md` 補上 **P3（記憶體階層與 Cache）** 與 **P4（SSD 記憶體階層：DRAM、DRAM-less HMB、UFS HPB）** 教學導讀並輸出給 Alan。目前在**純讀書模式**，等他針對 P3／P4 提問（問答釐清直接補回導讀）；若他說「繼續」且無問題，進下一主題 **12/12 Bus traffic、頻寬估算、Little's law 與 AXI outstanding**。第 2 輪留下的測驗待補項（P-MC5 / P-O2-a 複選理由、P-O2 口述）先擱置，等他主動切回測驗模式時再做。
+- **2026-12-14 睡前暫存停點：`P4 §3`（DRAM-less SSD 的 Double NAND Read 問題）已帶讀、待確認讀完**：若明天 Alan 開場確認 `§3` 已看完（或說進 `§4`），即將 `P4 §3` 標為讀完並直接帶讀 `P4 §4`（NVMe HMB 機制與 AMAT 估算）；若未確認則先確認 `P4 §3` 是否讀完再推進（剩餘回補順序：`P4 §3–§5 → P7 → P8`，重點放 `P8 §1–§2` SystemC 功耗建模；`P12` 留最後有時間再掃）。
+- **群聯 8100 面試：12/18（五）10:00 線上面試**（2026-12-14 由原 9:30 竹南實體改為線上）。Alan 已決定 P3 後先讀 P9。2024 同職稱原帖（同樣是線上一面）已確認提到 PPT 追問與 MMU／Pipeline；2026 原帖是多部門合述，不可把筆試題目推定為架構職原題。重排建議在 `phison/prep-soc-arch-8100.md`。
+- **待補讀**：`study/soc-perf-model-quiz.md` P4（SSD HMB/HPB）、P5/P6（Bus Traffic 與 AXI Outstanding/Arbitration）、P7/P8（功耗分析與建模）。
 - **2026-12-10 perf model 第 2 輪已做完**（紀錄在 `study/soc-perf-model-quiz.md`「第 2 輪」）。下一輪見該段「下一輪」。三份履歷（`base/`、`mediatek/`、`phison/`）第 90 行已改成 "Profiled the NAND Flash Controller model"（Alan 同意，2026-12-10），**但 PDF 尚未重編**：本機目前找不到 pdflatex／latexmk（TeX Live 似乎不在了），PDF 仍是舊文字。裝回 TeX 後重編並確認 1 頁；`phison/` 的 PDF 檔名是 `resume-phison.pdf`（與 .tex 不同名）。弱點：複選題只寫沒選那項的理由；口述題被跳過一次（已提醒風險一次）。
 - **群聯 SoC 架構 8100 面試**（2026-12-09 收到邀約）：見 `phison/prep-soc-arch-8100.md`。竹南實體 2 小時，團隊是 SoC arch + Perf model；已回 HR 12/18、12/28、12/29，等確認；9 天計畫寫在 prep 檔尾。12/9 已做 C++ 暖身複習（R1–R3 全對，記在 cpp 題庫）並開始 `study/soc-perf-model-quiz.md` P1 教學；第 1 輪已做完 P1、P2、P-MC1–4、P-MC6、P-L1（結果與下一輪計畫在該檔「第 1 輪小結」）。下一步：複習 2–3 題 → P-MC5 → 口述 P-O2 → 12/11 記憶體階層與 cache。Alan 同時要自己寫投影片大綱。依檔內順序：專案投影片 → SystemC 效能建模 → cache/記憶體階層 → bus traffic 估算 → 功耗建模 → SSD 架構 → 筆試補強。新主題照 study mode 先教再考。
 - 朋友內推 MTK：履歷用 `mediatek/resume-mediatek-vdk.tex` 編出的 PDF，職缺只報 #1（896h2，2 年以上）、#4（8dfg1）、#5（91k46），#8（8gwrv）可選。#10、#12 不要用同一份投。注意 104 頁面寫「公司網站與 104 擇一投遞，勿重複傳送」，先問朋友是走內部推薦系統（本人還要上 careers.mediatek.com 補登）還是直接轉給 hiring manager，避免重複投遞拖慢審閱。

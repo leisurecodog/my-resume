@@ -2,6 +2,12 @@
 
 <!-- One entry per lesson: what happened, why, what to do next time. -->
 
+- 2026-12-13：查教材時，先用同一份教材的反例檢驗「一定」：P1 固定每 8 ns 同時來兩筆、每筆 4 ns，負載剛好 100% 卻不累積。再分清楚觀測對象：表項的 A/D 不是實體頁歷史、RFO 不是 DRAM 讀取次數、活動平均功率不是瞬時峰值。改導讀時同步核對題幹、干擾項和理由。
+
+- 2026-12-12：Alan 的聊天畫面未顯示 SVG。位址欄位、記憶體配置改用短行純文字圖，欄位內用 ASCII，中文說明放在圖外，避免中英文字寬造成錯位。
+
+- 2026-12-12：P9 §1 把讀／寫／執行的抽象權限當成每種頁表都有的獨立位元。講架構範例先指定分頁模式與頁大小，再查該模式的表項格式；傳統 x86 32-bit 非 PAE 沒有 NX/XD，不能套用其他模式的欄位。
+
 - 2026-11-05: 平行派 3 個 subagent 各負責一份題庫檔（檔案不重疊、tasks/ 與 CLAUDE.md 由主 agent 統一更新）沒有衝突，各約 11–20 分鐘完成。要求 subagent 把「沒驗證的部分」寫進檔案並回報，才抓得到：ISO/IEEE 條文編號無原文可核、libstdc++ 與 SystemC 2.3.3 的實作行為不等於標準。subagent 重寫舊題時也順手抓到既有錯誤（cpp Q3、Q8、缺 `</details>`；tlm Q8 `reset()`），所以擴充時要讓它讀完整份舊檔再動手。
 
 - 2026-10-21: 整理 C++11/14 考題時，初稿出現兩處標準細節失準：(1) 誤將普通函式回傳值推導 `auto func()` 當作 C++11 就有，實則與 `decltype(auto)` 皆為 C++14 引入（C++11 僅有尾置型別 `-> decltype(...)`）；(2) `std::move_if_noexcept` 判定條件為 `!is_nothrow_move && is_copy`，對 move-only 物件依然會 move 並通過編譯，代價是 `std::vector` 失去 Strong Exception Guarantee 降級為 Basic。撰寫核心觀念題庫時，應嚴格對照 ISO 標準標準庫規範與 cppreference，區分簡化口訣與真實編譯器行為。
