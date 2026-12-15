@@ -13,7 +13,7 @@
 - **Alan 實際閱讀進度 vs 題庫教材進度（以此為準）**：
   - **`study/soc-perf-model-quiz.md`（群聯 8100 主線）**：
     - **已確認讀過**：`P1`（Perf vs Functional Model）、`P2`（排隊理論最小工具箱，2026-12-12 確認讀完）、`P3`（記憶體階層與 Cache，2026-12-12 Alan 表示「大概讀完了」；含 Tag、4-way、RFO、non-cacheable DMA、false sharing 問答）。
-    - **P9、P10、P11、`P5`、`P6`、`P4` 全章與 `P7 §1` 已確認讀完（Tier 1 與 P4 完成）**。**目前停點：`P7 §2`（隨手算與面試第一大陷阱：`Power (W)` vs `Energy (J)`）已帶讀、待 Alan 確認讀完**（確認後接 `P7 §3` 三大硬體省電手段對照表與架構坑；`P7 §2–§3`、`P8` 與 `P12` 尚未確認讀完，回補順序 `P7 → P8`，`P12` 留最後有餘裕再看）。
+    - **P9、P10、P11、`P5`、`P6`、`P4` 全章與 `P7 §1` 已確認讀完（Tier 1 與 P4 完成）**；**power 相關（`P7 §2–§3`、`P8`）依 Alan 指示暫先 pass（保留為尚未確認讀完）**。**目前停點：`P12 §1`（Setup 與 Hold：兩條不等式）已帶讀、待 Alan 確認讀完**（確認後接 `P12 §2` 亞穩態與 2-FF 同步器；`P12 §1–§6` 進行中，`P7 §2–§3` 與 `P8` 暫緩備用）。
   - **其他題庫（備查）**：`cpp11-14-quiz.md` 讀／練到 G1–G3（G4–G12 未讀，L2-4 未交稿）；`tlm-quiz.md` 口試過 Q1–Q5（T1–T11 導讀與 AT 未讀）；`systemc-core-quiz.md` T1–T11 導讀未讀。
   - **推進硬規則**：新 session 說「繼續學習／繼續」時，從第一個尚未確認讀完的小節的最新停點接續，**一次只講一小節**；只有 Alan 明確說看完／進下一節，才標為已讀完。教材已寫入或曾帶讀都不算已讀完。
 - **2026-11-09 起的題型（測驗模式用）**（Alan 自己選的，記在記憶 `quiz-multiple-choice.md`）：
@@ -22,6 +22,8 @@
   - 三份題庫已經照這個比例改好，題號沿用原本的，子題寫成 `Q11-a` 這種格式。
 
 ## Files touched
+- 2026-12-15（群聯 8100 面試投影片初稿）：新增 `phison/phison-8100-interview-slides.pptx`（11 頁：8 頁主線＋3 頁 Appendix，含每頁講者備忘稿，相容 PowerPoint / Keynote / Google Slides），通過 XML 幾何與事實守衛檢查、`markitdown` 全文回讀與獨立事實審查；同步 `tasks/progress.md`、`tasks/handoff.md`。閱讀停點不變（`P12 §1` 待確認讀完）。
+- 2026-12-15（略過 Power 改進 P12 §1 帶讀）：Alan 指示 power 相關（`P7 §2–§3`、`P8`）先 pass 換到別的章節（保留為尚未確認讀完）；轉入 `study/soc-perf-model-quiz.md` 剩餘非 power 章節 `P12`，帶讀 `P12 §1`（Setup 與 Hold 兩條不等式、clock skew 影響、為何降頻救不了 Hold 與修法對照），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P12 §1 待確認讀完。
 - 2026-12-15（暫存進度並提交）：Alan 暫停學習並要求記錄進度與 push；今日已確認讀完 P4 全章與 P7 §1，P7 §2 已帶讀待下次確認讀完（確認後接 P7 §3）；同步 `tasks/progress.md`、`tasks/handoff.md`。
 - 2026-12-15（P7 §2 帶讀）：P7 §1 標為已讀完；帶讀 P7 §2（壓頻縮放隨手算、`Power` vs `Energy`、只降頻不降壓陷阱與 Race-to-Sleep 面積算例），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P7 §2 待確認讀完。
 - 2026-12-15（P7 §1 帶讀）：P4 §5 標為已讀完（P4 全章完成）；帶讀 P7 §1（CMOS 兩大功耗來源 `P = αCV²f + P_leak`、充放電 `V²` 推導、`α` 計數與 Clock Tree 算例、`LVT/HVT` 與 Thermal Runaway），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P7 §1 待確認讀完。
@@ -146,9 +148,9 @@
 - `mediatek/resume-mediatek-vdk.tex`（加一條 bullet）與重新編譯的 `mediatek/resume-mediatek-vdk.pdf`
 
 ## Next steps
-- **2026-12-15 暫存停點：`P7 §2`（隨手算與 `Power` vs `Energy`）已帶讀、待確認讀完**：下次若 Alan 開場確認 `§2` 已看完（或說進 `§3`），即將 `P7 §2` 標為讀完並直接帶讀 `P7 §3`（三大硬體省電手段：Clock Gating / Power Gating / DVFS）；若未確認則先確認 `P7 §2` 是否讀完再推進（剩餘回補順序：`P7 §2–§3 → P8`，重點放 `P8 §1–§2` SystemC 功耗建模；`P12` 留最後有時間再掃）。
+- **2026-12-15 目前停點：`P12 §1`（Setup 與 Hold：兩條不等式）已帶讀、待確認讀完**：Alan 指示 power 相關（`P7 §2–§3`、`P8`）先 pass，故轉讀 `study/soc-perf-model-quiz.md` 最後一章非 power 教材 `P12`（`§1–§6`）；`P12 §1` 確認讀完後接 `P12 §2`（亞穩態與 2-FF 同步器）。（`P7 §2–§3` 與 `P8` 仍保留為尚未確認讀完，之後若想回補再讀；`P12` 讀完後可確認要看同檔口述／手寫題或切換 `systemc-core` / `tlm` / `cpp11-14` 導讀。）
 - **群聯 8100 面試：12/18（五）10:00 線上面試**（2026-12-14 由原 9:30 竹南實體改為線上）。Alan 已決定 P3 後先讀 P9。2024 同職稱原帖（同樣是線上一面）已確認提到 PPT 追問與 MMU／Pipeline；2026 原帖是多部門合述，不可把筆試題目推定為架構職原題。重排建議在 `phison/prep-soc-arch-8100.md`。
-- **待補讀**：`study/soc-perf-model-quiz.md` P7/P8（功耗分析與建模；P4–P6 已完成）、`P12`（有餘裕再看）。
+- **待補讀**：`study/soc-perf-model-quiz.md` `P12`（進行中，停在 `P12 §1` 待確認讀完）；`P7 §2–§3` / `P8`（功耗分析與建模，依 Alan 指示暫先 pass）。
 - **2026-12-10 perf model 第 2 輪已做完**（紀錄在 `study/soc-perf-model-quiz.md`「第 2 輪」）。下一輪見該段「下一輪」。三份履歷（`base/`、`mediatek/`、`phison/`）第 90 行已改成 "Profiled the NAND Flash Controller model"（Alan 同意，2026-12-10），**但 PDF 尚未重編**：本機目前找不到 pdflatex／latexmk（TeX Live 似乎不在了），PDF 仍是舊文字。裝回 TeX 後重編並確認 1 頁；`phison/` 的 PDF 檔名是 `resume-phison.pdf`（與 .tex 不同名）。弱點：複選題只寫沒選那項的理由；口述題被跳過一次（已提醒風險一次）。
 - **群聯 SoC 架構 8100 面試**（2026-12-09 收到邀約）：見 `phison/prep-soc-arch-8100.md`。竹南實體 2 小時，團隊是 SoC arch + Perf model；已回 HR 12/18、12/28、12/29，等確認；9 天計畫寫在 prep 檔尾。12/9 已做 C++ 暖身複習（R1–R3 全對，記在 cpp 題庫）並開始 `study/soc-perf-model-quiz.md` P1 教學；第 1 輪已做完 P1、P2、P-MC1–4、P-MC6、P-L1（結果與下一輪計畫在該檔「第 1 輪小結」）。下一步：複習 2–3 題 → P-MC5 → 口述 P-O2 → 12/11 記憶體階層與 cache。Alan 同時要自己寫投影片大綱。依檔內順序：專案投影片 → SystemC 效能建模 → cache/記憶體階層 → bus traffic 估算 → 功耗建模 → SSD 架構 → 筆試補強。新主題照 study mode 先教再考。
 - 朋友內推 MTK：履歷用 `mediatek/resume-mediatek-vdk.tex` 編出的 PDF，職缺只報 #1（896h2，2 年以上）、#4（8dfg1）、#5（91k46），#8（8gwrv）可選。#10、#12 不要用同一份投。注意 104 頁面寫「公司網站與 104 擇一投遞，勿重複傳送」，先問朋友是走內部推薦系統（本人還要上 careers.mediatek.com 補登）還是直接轉給 hiring manager，避免重複投遞拖慢審閱。
