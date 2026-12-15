@@ -18,7 +18,7 @@
 - 檔案納入 `study/cpp11-14-quiz.md`，同步更新 `tasks/` 狀態。
 
 ## Steps
-- [ ] 群聯 8100：`study/soc-perf-model-quiz.md` P1–P3、P4 §1–§2、P5–P6、P9–P11 已確認讀完（Tier 1 完成）；`P4 §3` 已帶讀待確認讀完（確認後接 `P4 §4`，依序回補 P4 → P7 → P8，P12 留後備用）。
+- [ ] 群聯 8100：`study/soc-perf-model-quiz.md` P1–P6、P7 §1、P9–P11 已確認讀完（Tier 1 與 P4 全數完成）；`P7 §2` 已帶讀待確認讀完（確認後接 `P7 §3`，依序回補 P7 → P8，P12 留後備用）。
 - [x] 整理 C++11/14 考題與參考答案，建立 `study/cpp11-14-quiz.md`
 - [x] 更新 `tasks/task.md`、`tasks/progress.md`、`tasks/handoff.md`、`CLAUDE.md`
 - [x] 輸出考題架構與重點解析給使用者

@@ -1,6 +1,11 @@
 # Progress
 
 ## Done
+- 2026-12-15（暫存學習進度）：今日完成 P4 §3–§5（P4 全章通關）與 P7 §1；P7 §2（隨手算與 `Power` vs `Energy`）已帶讀，Alan 指示「記錄學習到這章，並 push to git」尚未明說看完，依硬規則保留 P7 §2 為待確認讀完（下次確認讀完後接 P7 §3 三大硬體省電手段對照表與架構坑）。
+- 2026-12-15（P7 §1 確認讀完 → P7 §2 帶讀）：Alan 說「繼續學習」，確認 P7 §1 讀完。帶讀 P7 §2（動態功耗隨手算：單降壓 10% 省 19%、壓頻同降 10% 省 27.1%、同降 20% `0.8³` 省 48.8%；區分 Power `W` 散熱/供電電流上限 vs Energy `J` 電池續航/單位工作能效；以 400 萬 cycles 算例與面積圖拆解「只降頻不降壓」為何平均動態功率減半但瞬時切換峰值不減半、`E_dyn = N·α·C·V²` 中 `f` 約分不省動態能量、且因拉長漏電時間導出 Race-to-Sleep 策略），未改 study 檔；P7 §2 待確認讀完（確認後接 P7 §3）。
+- 2026-12-15（P4 §5 確認讀完 → P7 §1 帶讀）：Alan 說「繼續學習」，確認 P4 §5 讀完（P4 全章完成）。依回補順序進 P7 §1（CMOS 兩大功耗來源 `P_total ≈ α·C·V²·f + V·I_leak` 與短路功耗註記、電容充放電 `0→1→0` 消耗 `C·V²` 的 `V²` 物理推導、`α` 單邊 `0→1` vs `½·α_trans` 雙邊翻轉計數陷阱與 Clock Tree `α=1` 吃 30–50% 動態功耗算例、次臨界/閘極漏電的 `LVT/SVT/HVT` 速度-漏電取捨與高溫指數暴增 Thermal Runaway），未改 study 檔；P7 §1 待確認讀完（確認後接 P7 §2）。
+- 2026-12-15（P4 §4 確認讀完 → P4 §5 帶讀）：Alan 說「繼續學習」，確認 P4 §4 讀完。帶讀 P4 §5（HMB 三個架構陷阱：① 為何主要作可重建 L2P read cache 而非 uncommitted write buffer 及失去存取權≠RAM 歸零 / MR=1 交還機制；② PCIe 4 B/64 B 小封包 TLP 開銷、DMA outstanding 佔用與 L1/L1.2 低功耗喚醒建模注意；③ 全盤隨機讀超過 64 GiB 涵蓋範圍的 thrashing 與片上索引位置；④ NVMe HMB Device-driven Bus Master DMA vs UFS 3.1 HPB Host-assisted HPB READ 實體位址提示對照），未改 study 檔；P4 §5 待確認讀完（確認後 P4 全章完成，依序進 P7 §1）。
+- 2026-12-15（P4 §3 確認讀完 → P4 §4 帶讀）：Alan 說「繼續」，確認 P4 §3 讀完。帶讀 P4 §4（NVMe HMB Feature ID 0Dh 三步握手 Identify Controller HMPRE/HMMIN → Host Memory Descriptor List DMA 位址 → Set Features EHM=1、SSD Bus Master DMA 自主查表不需 Host CPU 逐筆介入，以及 SRAM/HMB/NAND 查表 AMAT 40.01 µs → 4.81 µs 與總讀取 90.0 µs → 54.8 µs 算例及 Local/Global Miss Rate 陷阱），未改 study 檔；P4 §4 待確認讀完。
 - 2026-12-14（睡前暫存進度）：今晚完成 P5 全章（§1–§3）、P6 全章（§1–§3，Tier 1 全數通關）與 P4 §1–§2；P4 §3（Double NAND Read）已帶讀但 Alan 說「先到這章，休息明天繼續」尚未明說看完，依硬規則保留 P4 §3 為待確認讀完（明天確認後接 P4 §4 NVMe HMB 機制與 AMAT 估算）。
 - 2026-12-14（P4 §2 確認讀完 → P4 §3 帶讀）：Alan 說「繼續」，確認 P4 §2 讀完。帶讀 P4 §3（DRAM-less SSD 省 BOM/面積 M.2 2230/待機功耗的動機，大範圍 4 KiB 隨機讀 SRAM L2P miss 時兩次相依 NAND 讀取的 Double Read 機制，區分單筆 miss 延遲近兩倍 vs 整體 IOPS 取決於命中率/跨 die 並行/其他瓶頸，以及為何循序讀因空間局部性幾乎不受影響），未改 study 檔；P4 §3 待確認讀完。
 - 2026-12-14（P4 §1 確認讀完 → P4 §2 帶讀）：Alan 說「繼續」，確認 P4 §1 讀完。帶讀 P4 §2（外掛 DRAM 兩大用途：① NAND out-of-place update 與 FTL L2P 映射表、`1 TiB ÷ 4 KiB × 4 B = 1 GiB` 即 `1/1024 ≈ 0.1%` 比例推導；② Write Buffer 湊 superpage / 吸收重複覆寫降 WAF，以及企業級 PLP 大電容斷電刷盤 vs 消費級 Flush/FUA + journal 差異），未改 study 檔；P4 §2 待確認讀完。
