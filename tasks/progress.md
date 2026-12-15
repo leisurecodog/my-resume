@@ -1,6 +1,7 @@
 # Progress
 
 ## Done
+- 2026-12-15（群聯 8100 面試投影片改版定案）：將 `phison/phison-8100-interview-slides.pptx` 更新為群聯橘品牌配色（`#F7941D` / `#B85000` / `#FFF3E0` 配 Zinc 炭黑中性灰與科技藍去衝突輔助色，同步 `Phison Orange` 主題色盤與 Slide 3 備忘稿路徑色描述）、全英文精簡大字版（保留繁中講者備忘稿與使用者手動修改之 `Arch Team` 用語）、移除原 Page 5 架構延伸提案（精簡為 **7 頁主線 `1/7–7/7`＋3 頁 Appendix `A-1–A-3`，共 10 頁**，同步調整 Slide 1/3 備忘稿）、最終頁 Summary 移去 Focus 改為 2×2 四大核心優勢卡片（SSD Domain Ready / SystemC & VDK Depth / Automation Mindset / Cross-Team & Spec Bridge），並於 Page `2/7`、`5/7`、`7/7` 與講者備忘稿補入最新 Enterprise SSD 專案與 HW 檢討 control flow / edge cases / register spec 及「由 incoming msg 直接取 address 以簡化 FW init（獲 HW 採納）」之實戰案例；通過零中文字殘留、OOXML 關聯完整性、WCAG AA ≥ 4.5:1 與幾何防溢位檢查（`< 85%`），並清理全數中間檔。閱讀停點不變（`P12 §1` 待確認讀完）。
 - 2026-12-15（群聯 8100 面試投影片初稿）：建立可編輯 16:9 PowerPoint／Google Slides 簡報 `phison/phison-8100-interview-slides.pptx`（8 頁主線＋3 頁 Appendix `A-1`～`A-3`，每頁附繁中講者備忘稿與 `P-O6` 防守提示；通過 XML 結構／幾何／不溢位／不重疊檢查、`markitdown` 全文回讀與兩輪獨立事實審查；實開像素渲染留待使用者目視確認）。閱讀停點不變（`P12 §1` 待確認讀完）。
 - 2026-12-15（Power 暫 pass → P12 §1 帶讀）：Alan 指示「power 相關可以先 pass 換到別的章節」，將 `P7 §2–§3` 與 `P8` 保留為尚未確認讀完（暫緩），切換至群聯 8100 教材剩餘非 power 章節 `P12`（CDC、Async FIFO、Setup／Hold 與 FIFO 深度），帶讀 `P12 §1`（雙 FF 時序路徑圖與五個參數定義、Setup 下一拍 `max` 不等式與 `2.4 ns / 416.7 MHz` 算例、Hold 同一拍 `min` 不等式與無 `T_clk` 推導、為何降頻救不了 Hold、Setup/Hold 修法與 Clock Skew 雙面刃對照），未改 study 檔；`P12 §1` 待確認讀完（確認後接 `P12 §2`）。
 - 2026-12-15（暫存學習進度）：今日完成 P4 §3–§5（P4 全章通關）與 P7 §1；P7 §2（隨手算與 `Power` vs `Energy`）已帶讀，Alan 指示「記錄學習到這章，並 push to git」尚未明說看完，依硬規則保留 P7 §2 為待確認讀完（下次確認讀完後接 P7 §3 三大硬體省電手段對照表與架構坑）。

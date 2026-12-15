@@ -22,6 +22,7 @@
   - 三份題庫已經照這個比例改好，題號沿用原本的，子題寫成 `Q11-a` 這種格式。
 
 ## Files touched
+- 2026-12-15（群聯 8100 面試投影片改版定案）：更新 `phison/phison-8100-interview-slides.pptx` 為群聯橘品牌配色＋全英文精簡大字版（保留繁中講者備忘稿並同步 Slide 1/3/5/7 內容），移除原 Page 5 架構延伸提案（精簡為 7 頁主線 `1/7–7/7`＋3 頁 Appendix，共 10 頁），最終頁 Summary 移去 Focus 改為 2×2 四大核心優勢卡片並延續 `Arch Team` 用語，且於 Page `2/7`、`5/7`、`7/7` 及備忘稿補入最新 Enterprise SSD 與 HW 檢討 control flow / edge cases / register spec 及「從 incoming msg 取 address 簡化 FW init（獲 HW 採納）」亮點；已清理全部中間檔；同步 `tasks/progress.md`、`tasks/handoff.md`。閱讀停點不變（`P12 §1` 待確認讀完）。
 - 2026-12-15（群聯 8100 面試投影片初稿）：新增 `phison/phison-8100-interview-slides.pptx`（11 頁：8 頁主線＋3 頁 Appendix，含每頁講者備忘稿，相容 PowerPoint / Keynote / Google Slides），通過 XML 幾何與事實守衛檢查、`markitdown` 全文回讀與獨立事實審查；同步 `tasks/progress.md`、`tasks/handoff.md`。閱讀停點不變（`P12 §1` 待確認讀完）。
 - 2026-12-15（略過 Power 改進 P12 §1 帶讀）：Alan 指示 power 相關（`P7 §2–§3`、`P8`）先 pass 換到別的章節（保留為尚未確認讀完）；轉入 `study/soc-perf-model-quiz.md` 剩餘非 power 章節 `P12`，帶讀 `P12 §1`（Setup 與 Hold 兩條不等式、clock skew 影響、為何降頻救不了 Hold 與修法對照），未改 study 檔；同步 `tasks/progress.md`、`tasks/handoff.md`、`tasks/task.md`。P12 §1 待確認讀完。
 - 2026-12-15（暫存進度並提交）：Alan 暫停學習並要求記錄進度與 push；今日已確認讀完 P4 全章與 P7 §1，P7 §2 已帶讀待下次確認讀完（確認後接 P7 §3）；同步 `tasks/progress.md`、`tasks/handoff.md`。
